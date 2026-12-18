@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100916">
+<title>The World Can Wait, My Queen 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+ --bg:#100916;--pink:#ff8fbe;--light:#ffd3e6;
+ --purple:#c7a1ed;--white:#fff2f8;--muted:#c4a9bb;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--white);font-family:'DM Sans',sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,#49203e 0%,transparent 48%),
+ radial-gradient(ellipse at 0% 90%,#302044 0%,transparent 45%),
+ var(--bg);
+ min-height:100vh;overflow-x:hidden;
+}
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+ background-image:radial-gradient(#fff 0.7px,transparent .7px);
+ background-size:31px 31px;
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;color:#ffd2e5;
+ animation:drift linear infinite;opacity:0;
+ text-shadow:0 0 12px #ff8fbe;
+}
+@keyframes drift{
+ 0%{transform:translateY(10vh) scale(.6);opacity:0}
+ 20%{opacity:.65}80%{opacity:.5}
+ 100%{transform:translateY(-110vh) scale(1.2);opacity:0}
+}
+main{position:relative;z-index:1}
+.screen{
+ display:none;min-height:100svh;padding:35px 21px 45px;
+ align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;animation:fade .8s ease;
+}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{
+ color:var(--pink);font-size:10px;letter-spacing:4px;
+ text-transform:uppercase;margin-bottom:20px
+}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-size:clamp(48px,12vw,82px);line-height:.94;margin:0 0 20px}
+h2{font-size:clamp(37px,9vw,57px);line-height:1.03;margin:0 0 18px}
+.pink{color:var(--pink);text-shadow:0 0 25px #ff6ba4}
+p{font-weight:300;line-height:1.95;color:#e8d4e0;font-size:15px}
+.subtitle{max-width:430px}
+button{
+ font-family:inherit;cursor:pointer;color:white;
+ border:1px solid #ed82b3;
+ border-radius:40px;padding:15px 25px;
+ background:linear-gradient(110deg,#d94c91,#8656a6);
+ letter-spacing:1.7px;font-size:10px;font-weight:600;
+ box-shadow:0 0 25px #e14f9133;transition:.25s
+}
+button:hover{transform:translateY(-2px);box-shadow:0 0 32px #f06aa655}
+button:active{transform:scale(.97)}
+.card{
+ width:min(100%,470px);padding:30px 23px;
+ border:1px solid #ff9fc52e;border-radius:26px;
+ background:linear-gradient(145deg,#ff9bc310,#ffffff06);
+ box-shadow:0 15px 55px #0005,0 0 35px #f66aa40b;
+}
+.big-heart{font-size:43px;margin:14px 0;filter:drop-shadow(0 0 13px #ff77ad)}
+.moon{font-size:65px;margin:5px 0 22px;filter:drop-shadow(0 0 22px #c79aff)}
+.small{font-size:10px;letter-spacing:2px;color:#aa8ba2}
+.choices{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ width:min(100%,430px);margin:25px auto
+}
+.comfort{
+ min-height:135px;padding:18px 10px;border-radius:20px;
+ background:#ffffff09;border:1px solid #ff9fc52e;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ gap:12px;transition:.3s
+}
+.comfort span:first-child{font-size:30px}
+.comfort span:last-child{font-size:11px;letter-spacing:1px;color:#ffd3e6}
+.comfort:hover{background:#ff8fbe17}
+.reveal{
+ display:none;margin:12px auto 0;padding:19px 15px;
+ width:min(100%,430px);border:1px solid #ff9fc536;
+ background:#ff9fc50d;border-radius:18px;
+ animation:fade .5s ease
+}
+.reveal.show{display:block}
+.reveal p{font-size:14px}
+.dua{
+ font-family:'Cormorant Garamond',serif;font-size:25px;
+ line-height:1.6;color:#ffd4e7
+}
+.translation{font-size:14px;line-height:2;color:#e8d4e0}
+.letter{text-align:left}
+.letter p{font-size:14px;line-height:2.1}
+.signature{
+ font-family:'Cormorant Garamond',serif;font-size:29px;
+ color:var(--pink);font-style:italic;margin-top:25px
+}
+.footer{font-size:10px;color:#a88ba0;letter-spacing:2px;margin-top:25px}
+.glow{animation:pulse 2.8s infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 18px #ff79b7);transform:scale(1.04)}}
+#sound{position:fixed;right:13px;top:13px;z-index:5;background:#ffffff0b;border-color:#ff9fc544;padding:9px 12px}
+@media(max-width:370px){.card{padding:25px 17px}.choices{gap:8px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<button id="sound" onclick="toggleSound()">♫ SOUND OFF</button>
+
+<main>
+<section class="screen active" id="welcome">
+ <div class="eyebrow">A little place away from the world</div>
+ <div class="moon glow">☾</div>
+ <h1>My <span class="pink">Sarauniya.</span></h1>
+ <p class="subtitle">I know today isn't your best day, my love. So I made you somewhere to escape for a little while.</p>
+ <p class="subtitle">No pressure. No expectations. No need to pretend you're okay.</p>
+ <button onclick="go('sanctuary')" style="margin-top:25px">ENTER YOUR SANCTUARY ♡</button>
+ <div class="footer">A LITTLE WORLD MADE JUST FOR YOU</div>
+</section>
+
+<section class="screen" id="sanctuary">
+ <div class="eyebrow">Welcome home, my Queen</div>
+ <div class="card">
+  <div class="big-heart">🌷</div>
+  <h2>Let the world<br><span class="pink">wait a little.</span></h2>
+  <p>For these few moments, you don't have to worry about anything.</p>
+  <p>You don't have to be productive. You don't have to be cheerful. You don't have to explain how you're feeling.</p>
+  <p>Just breathe, get comfortable, and allow yourself to be cared for.</p>
+  <p class="pink serif" style="font-size:24px">Today, my Queen, you deserve softness.</p>
+ </div>
+ <button onclick="go('comforts')" style="margin-top:25px">DISCOVER YOUR LITTLE COMFORTS ✨</button>
+</section>
+
+<section class="screen" id="comforts">
+ <div class="eyebrow">Four little gifts for you</div>
+ <h2>Choose a little<br><span class="pink">comfort.</span></h2>
+ <p class="subtitle">Touch each little gift. I left something inside for you.</p>
+ <div class="choices">
+  <button class="comfort" onclick="reveal(0)"><span>🌹</span><span>A ROSE FOR YOU</span></button>
+  <button class="comfort" onclick="reveal(1)"><span>🦋</span><span>A LITTLE REMINDER</span></button>
+  <button class="comfort" onclick="reveal(2)"><span>🌙</span><span>A MOMENT OF PEACE</span></button>
+  <button class="comfort" onclick="reveal(3)"><span>💌</span><span>A SECRET MESSAGE</span></button>
+ </div>
+ <div class="reveal" id="reveal">
+  <div class="big-heart" id="revealIcon">♡</div>
+  <p id="revealText"></p>
+ </div>
+ <p class="small" id="counter">0 OF 4 LITTLE COMFORTS DISCOVERED</p>
+ <button id="comfortNext" onclick="go('dua')" style="margin-top:20px" disabled>CONTINUE TO YOUR DU'A</button>
+</section>
+
+<section class="screen" id="dua">
+ <div class="eyebrow">A prayer from my heart</div>
+ <div class="card">
+  <div class="moon">🤲</div>
+  <h2>May Allah grant<br>you <span class="pink">shifaa.</span></h2>
+  <div class="dua" dir="rtl">اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي</div>
+  <p class="translation">O Allah, Lord of mankind, remove the affliction and grant healing. You are the Healer.</p>
+  <p class="small">A PRAYER FOR HER RECOVERY</p>
+  <div style="height:1px;background:#ff9fc52c;margin:24px 0"></div>
+  <p>Ya Allah, grant my Sarauniya complete healing. Ease her pain, restore her strength, protect her from harm, comfort her heart and bless her with lasting health.</p>
+  <p>Let every difficult moment pass and replace it with relief, happiness and beautiful days. Ameen ya Rabb.</p>
+  <div class="dua" style="font-size:23px">آمِين يَا رَبَّ الْعَالَمِينَ</div>
+ </div>
+ <button onclick="go('message')" style="margin-top:24px">THERE'S SOMETHING I WANT YOU TO KNOW ♡</button>
+</section>
+
+<section class="screen" id="message">
+ <div class="eyebrow">Please remember this</div>
+ <div class="big-heart glow">💗</div>
+ <h2>You don't have<br>to be <span class="pink">strong today.</span></h2>
+ <div class="card">
+  <p>You are allowed to have a quiet day.</p>
+  <p>You are allowed to sleep longer, take things slowly and let somebody look after you.</p>
+  <p>You don't have to force a smile just to make everyone believe you're fine.</p>
+  <p>And please don't ever think that being unwell makes you a burden.</p>
+  <p class="serif pink" style="font-size:28px">You deserve care even when you have nothing to give.</p>
+  <p>So drink some water, take your medicine as prescribed, get some rest and be gentle with yourself, my love.</p>
+ </div>
+ <button onclick="go('letter')" style="margin-top:25px">OPEN MY LAST SURPRISE 💌</button>
+</section>
+
+<section class="screen" id="letter">
+ <div class="eyebrow">One last thing, from Hamzain</div>
+ <div class="card letter">
+  <div style="text-align:center">
+   <div class="big-heart">💗</div>
+   <h2>My dearest<br><span class="pink">Sarauniya.</span></h2>
+  </div>
+  <p>My Queen,</p>
+  <p>If I could, I would take away every bit of discomfort you're feeling today. I would bring you your favourite things, make sure you're comfortable and sit beside you until you fell asleep peacefully.</p>
+  <p>I may not be able to make your sickness disappear with a message, but I hope I can make this day feel a little less difficult.</p>
+  <p>Please know that you are not loved only when you're happy, energetic, smiling or having a wonderful day. You are cherished on the quiet days too. On the days when you don't feel like talking. On the days when all you need is rest.</p>
+  <p>I want to see you healthy, happy, chasing your dreams and enjoying all the beautiful things Allah has prepared for you.</p>
+  <p>May Allah grant you complete shifaa, my love. May your next mornings be easier, your nights more peaceful and your smile return with even more reasons to stay.</p>
+  <p>And until you're feeling better, please take good care of the woman who means so much to me.</p>
+  <p class="serif pink" style="font-size:25px">The world can wait. Your healing comes first today.</p>
+  <p>With all my love,</p>
+  <div class="signature">Your Hamzain 💜</div>
+ </div>
+ <button onclick="go('final')" style="margin-top:24px">ONE LAST LITTLE PROMISE ✨</button>
+</section>
+
+<section class="screen" id="final">
+ <div class="eyebrow">For my Queen, always</div>
+ <div class="moon glow">🌙</div>
+ <h1>Rest well,<br><span class="pink">my love.</span></h1>
+ <p class="subtitle">May Allah watch over you tonight, ease everything you're feeling and wake you to a healthier, happier morning.</p>
+ <div class="big-heart glow">♡</div>
+ <h2 class="pink" style="font-size:38px">I love you, Sarauniya.</h2>
+ <p class="small">YOUR HAMZAIN IS ALWAYS PRAYING FOR YOU.</p>
+ <button onclick="go('welcome')" style="margin-top:30px">RETURN TO YOUR SANCTUARY ↺</button>
+ <div class="footer">MADE WITH LOVE, JUST FOR YOU 💗</div>
+</section>
+</main>
+
+<script>
+const messages=[
+ {icon:"🌹",text:"If I could send you one thousand roses, I would. But even all those flowers wouldn't be enough to remind you how precious you are. You deserve beautiful things, especially on difficult days."},
+ {icon:"🦋",text:"You are still the same beautiful, wonderful woman even when you're tired and unwell. A difficult day doesn't change your worth. Never forget that."},
+ {icon:"🌙",text:"Take a slow breath, my love. Let your shoulders relax. You don't have to solve tomorrow today. One moment at a time. Allah is the best of protectors."},
+ {icon:"💌",text:"A little secret: if I could choose one thing for you right now, it wouldn't be a gift or a grand surprise. It would be the ability to see you feeling completely healthy and happy again. That's what I wish for most today."}
+];
+let found=new Set();
+function reveal(i){
+ const item=messages[i];
+ document.getElementById('revealIcon').textContent=item.icon;
+ document.getElementById('revealText').textContent=item.text;
+ document.getElementById('reveal').classList.add('show');
+ found.add(i);
+ document.getElementById('counter').textContent=found.size+' OF 4 LITTLE COMFORTS DISCOVERED';
+ if(found.size===4){
+  const b=document.getElementById('comfortNext');
+  b.disabled=false;b.style.opacity='1';
+  b.style.background='linear-gradient(110deg,#d94c91,#8656a6)';
+ }
+}
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const el=document.getElementById(id);
+ el.classList.remove('active');void el.offsetWidth;el.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const holder=document.getElementById('stars');
+for(let i=0;i<38;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent=['✦','♡','✧','·'][Math.floor(Math.random()*4)];
+ s.style.left=Math.random()*100+'%';
+ s.style.bottom=(-Math.random()*100)+'px';
+ s.style.fontSize=(8+Math.random()*15)+'px';
+ s.style.animationDuration=(12+Math.random()*17)+'s';
+ s.style.animationDelay=(-Math.random()*20)+'s';
+ holder.appendChild(s);
+}
+
+/* Gentle original ambient notes, optional */
+let audio=null,timer=null,on=false,index=0;
+const notes=[261.63,329.63,392,349.23,293.66,349.23,440,392];
+function note(freq){
+ if(!audio)return;
+ const osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type='sine';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.5);
+ osc.connect(gain);gain.connect(audio.destination);
+ osc.start();osc.stop(audio.currentTime+1.6);
+}
+function toggleSound(){
+ const b=document.getElementById('sound');
+ if(!on){
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  audio.resume();on=true;b.textContent='♫ SOUND ON';
+  note(notes[index++%notes.length]);
+  timer=setInterval(()=>note(notes[index++%notes.length]),1300);
+ }else{
+  on=false;clearInterval(timer);b.textContent='♫ SOUND OFF';
+ }
+}
+document.getElementById('comfortNext').disabled=true;
+document.getElementById('comfortNext').style.opacity='.4';
+</script>
+</body>
+</html>
